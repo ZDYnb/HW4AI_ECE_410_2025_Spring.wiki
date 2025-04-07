@@ -1,6 +1,6 @@
-# 🌟 AI4Hardware_ECE_410_2025_Spring Wiki
+# 🌟 HW4AI_ECE_410_2025_Spring Wiki
 
-Welcome to the **AI4Hardware_ECE_410_2025_Spring** wiki!  
+Welcome to the **HW4AI_ECE_410_2025_Spring** wiki!  
 This space will serve as a collaborative knowledge base and technical blog for the course.
 
 ---
