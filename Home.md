@@ -9,7 +9,8 @@ This space will serve as a collaborative knowledge base and technical blog for t
 
 - []()
 - [Week 1: Codefest Achievement](Week1_Codefest_achievement)
-- [Week 2: Codefest Achievement](Week 2 Code_fest_challenge)
+- [Week 2: Codefest Achievement](Week-2-Code_fest_challenge)
+
 ---
 
 ## 📌 Purpose
