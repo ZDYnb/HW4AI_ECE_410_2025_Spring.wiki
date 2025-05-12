@@ -1,6 +1,6 @@
-# 🗓️ 4/6/2025  
-## Week 1 Codefest Reflection – Challenge #5: Python Workload Analysis
-
+# Challenge #5 Python Workload Analysis
+**Eric Zhou**  
+**April 3, 2025 -**
 In Week 1 of the codefest, I chose **Challenge #5** as my first exploration topic for this class — a warm-up to dive into AI/ML workload profiling and parallelism.
 
 This challenge was about analyzing how AI and ML Python code actually executes behind the scenes. It encouraged us to try out **“vibe coding”** — writing and testing code freely — and observe the resulting low-level behavior, including bytecode and potential parallelism in its execution.
