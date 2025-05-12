@@ -8,10 +8,8 @@ This space will serve as a collaborative knowledge base and technical blog for t
 ## 📚 Table of Contents
 
 - []()
-- [Week 1: Codefest Achievement](Week1_Codefest_achievement)
-- [Week 2: Codefest Achievement](Week-2-Code_fest_challenge)
-- [Week 3: Codefest Achievement](Week3_Codefest_achievement-(just log now - need polish))
 
+For now, you can just find contents in the right lists.
 
 ---
 
