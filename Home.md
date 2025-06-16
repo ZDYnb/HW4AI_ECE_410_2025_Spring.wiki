@@ -44,3 +44,60 @@ Key steps included:
 
 
 
+
+## Final Digital System Architecture
+
+```
+          ┌─────────────────────────────┐
+          │        Control FSM          │
+          │   (23 states, 482 cycles)   │
+          └──────────┬───────────┬──────┘
+                     │           │
+          ┌──────────▼─────┐     │
+          │  Bus Control   │     │
+          │   & MUX Logic  │     │
+          └──────────┬─────┘     │
+                     │           │
+      ┌──────────────────▼───────────▼──────────────────┐
+      │                Shared Buses                     │
+      │   bus_matrix_a[255:0]   bus_matrix_b[255:0]     │
+      └──────┬─────────┬─────────┬─────────┬────────────┘
+             │         │         │         │
+       ┌───────▼──┐ ┌────▼────┐ ┌──▼────┐ ┌──▼─────┐
+       │ Matrix   │ │ Layer   │ │ Soft- │ │  GELU  │
+       │ Mult     │ │ Norm    │ │ max   │ │  Unit  │
+       │ Unit     │ │ Unit    │ │ Unit  │ │        │
+       └───────┬──┘ └────┬────┘ └──┬────┘ └──┬─────┘
+               │         │         │         │
+       ┌───────▼──┐ ┌────▼────┐ ┌──▼────┐  ┌──▼─────┐
+       │ mult_    │ │ ln_     │ │ sm_   │  │ gelu_  │
+       │ matrix_c │ │ matrix_c│ │ matrix_c │ matrix_c│
+       └──────────┘ └─────────┘ └────────┘ └────────┘
+```
+
+**Description:**  
+- The **Control FSM** orchestrates the computation, sequencing through 23 states over 482 cycles.
+- **Bus Control & MUX Logic** manages data flow on shared input buses (`bus_matrix_a`, `bus_matrix_b`).
+- Four main compute units (Matrix Multiplier, LayerNorm, Softmax, GELU) share input buses but have dedicated output wires to avoid contention.
+- Each compute unit outputs results on its own bus (`*_matrix_c`), ensuring race-free operation.
+- This modular, bus-based architecture enables efficient resource sharing and clean integration for the full transformer pipeline.
+
+---
+
+# Performance Estimates
+#Communication Time: I suspect the SPI interface will take about 2 milliseconds to transmit data in and out of the hardware.
+
+#Software Baseline:From Challenge #9, we profiled our reference software and found it takes an average of 21.877 milliseconds to process each sample (a 16×16 matrix).
+
+#Hardware Processing Time: When the same sample goes through our Verilog code, it should take 476 clock cycles. With our ASIC running at 20 MHz, this works out to: 476 cycles ÷ 20,000,000 Hz ≈ 23.8 microseconds
+Speed Improvement Calculation.
+
+This gives us a significant speedup of approximately 919 times faster than the software implementation (21.877 ms ÷ 23.8 μs ≈ 919×), not counting the 2ms SPI communication overhead.
+After counting the data transmission through SPI, the total hardware processing time becomes:
+
+Processing time: 23.8 μs
+SPI communication time: 2 ms
+Total time: 2.024 ms
+
+This results in a more realistic speedup of approximately 10.8 times faster than the software implementation (21.877 ms ÷ 2.024 ms ≈ 10.8×)!
+
