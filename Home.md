@@ -13,7 +13,7 @@ Here is the list of completed challenges:
 
 | Challenge | Summary |
 |----------|---------|
-| [Challenge #3](../tree/main/Challenge_lists/Challenge_3)   |  identify physical systems that inherently solve differential equations |
+| [Challenge #3](../tree/main/Challenge_lists/Challenge%233)  |  identify physical systems that inherently solve differential equations |
 | [Challenge #5](../tree/main/Challenge_lists/Challenge#5)   |Python Workload Analysis Example |
 | [Challenge #9](../tree/main/Challenge_lists/Challenge#9)   |profiling the Python workflow for my project - the transformer block |
 | [Challenge #10](../tree/main/Challenge_lists/Challenge#10) | co-design project example - the Frozen Lake Question bottleneck Identification|
