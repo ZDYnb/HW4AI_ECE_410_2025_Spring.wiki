@@ -99,5 +99,6 @@ Processing time: 23.8 μs
 SPI communication time: 2 ms
 Total time: 2.024 ms
 
-This results in a more realistic speedup of approximately 10.8 times faster than the software implementation (21.877 ms ÷ 2.024 ms ≈ 10.8×)!
+
+The accelerator successfully demonstrates efficient AI hardware design through systematic resource sharing, race-free bus architecture, and optimized fixed-point computation, well pipeline and parallism achieving far better performance compared with original software alone. 
 
