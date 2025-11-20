@@ -85,11 +85,14 @@ Key steps included:
 ---
 
 # Performance Estimates
-#Communication Time: I suspect the SPI interface will take about 2 milliseconds to transmit data in and out of the hardware.
+## Communication Time: 
+I suspect the SPI interface will take about 2 milliseconds to transmit data in and out of the hardware.
 
-#Software Baseline:From Challenge #9, we profiled our reference software and found it takes an average of 21.877 milliseconds to process each sample (a 16×16 matrix).
+## Software Baseline:
+From Challenge #9, we profiled our reference software and found it takes an average of 21.877 milliseconds to process each sample (a 16×16 matrix).
 
-#Hardware Processing Time: When the same sample goes through our Verilog code, it should take 476 clock cycles. With our ASIC running at 20 MHz, this works out to: 476 cycles ÷ 20,000,000 Hz ≈ 23.8 microseconds
+## Hardware Processing Time: 
+When the same sample goes through our Verilog code, it should take 476 clock cycles. With our ASIC running at 20 MHz, this works out to: 476 cycles ÷ 20,000,000 Hz ≈ 23.8 microseconds
 Speed Improvement Calculation.
 
 This gives us a significant speedup of approximately 919 times faster than the software implementation (21.877 ms ÷ 23.8 μs ≈ 919×), not counting the 2ms SPI communication overhead.
